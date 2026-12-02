@@ -184,31 +184,6 @@
     </section>
 
     <section>
-        <h2>Goals and Deliverables</h2>
-        
-        <h3>Plan to Achieve</h3>
-        <ul>
-            <li>Create IVF that handles real time streaming while maintaining sequential consistency.</li>
-            <li>Achieve a speedup of 5x or more vs naive recomputation for inserts.</li>
-            <li>Acheived reduced memory overhead on high delete workloads compared to FAISS</li>
-            <li>Acheive improved performance compared to FAISS on workloads with less than 70% queries (30%+ writes/deletes)</li>
-        </ul>
-
-        <h3>Hope to Achieve</h3>
-        <ul>
-            <li>Supported centroid recalculation. Measured by improved accuracy of nearest neighbor compared to naive approach.</li>
-            <li>Improve performance on workloads with data size > 32 GB by handling mutli-GPU coordination.</li>
-        </ul>
-
-        <h3>Evaluation Plan</h3>
-        <p>
-            We plan to measure our performance based on benchmarks with variable data size, centroid count, workload skew, and operation skew.
-            We hope to answer the question of whether high workload skew degrades performance of existing approaches and whether a skew focused approach can improve this
-            while maintaining consistent performance on high query workloads.
-        </p>
-    </section>
-
-    <section>
         <h2>Platform Choice</h2>
         <p>
             Our project uses CUDA for GPU acceleration and coordination. For communication across GPUs, we plan to use MPI, although NCCL is an alternative that may be considered.
@@ -216,7 +191,7 @@
     </section>
 
     <section>
-        <h2>Midpoint Progress</h2>
+        <h2>Development</h2>
         <p>
             Accessed clusters from SIFT1M and extracted them. Using the binary file, we ran k-means clustering to generate
             clusters using the L2 distance on a subset of points. Afterwards, we mapped the rest of the points to the clusters that we generated.
@@ -273,6 +248,14 @@
     </section>
 
     <section>
+        <h2>Implementation</h2>
+    </section>
+
+    <section>
+        <h2>Results</h2>
+    </section>
+
+    <section>
         <h2>Goals and Deliverables (Updated)</h2>
         
         <h3>Achieved</h3>
@@ -286,25 +269,6 @@
             <li>Wrote fine grained locking shared address space CPU IVF</li>
             <li>Develop skew based testing for benchmark</li>
             <li>Wrote baseline GPU dynamic IVF</li>
-        </ul>
-
-        <h3>Intend to Achieve</h3>
-        <ul>
-            <li>Perform work stealing MPI CPU IVF</li>
-            <li>Write fine grained GPU IVF</li>
-            <li>Write skew handling GPU IVF</li>
-            <li>Test under extreme skew</li>
-        </ul>
-
-        <h3>Uncertain of whether it will be acheived</h3>
-        <ul>
-            <li>Multi-GPU IVF - Testing will be difficult.</li>
-        </ul>
-
-        <h3>Poster/Video Deliverables</h3>
-        <ul>
-            <li>Graphs for performance vs skew for MPI CPU, GPU, and shared address space CPU</li>
-            <li>Graphs for performance based on different workload settings</li>
         </ul>
     </section>
 
@@ -344,7 +308,7 @@
                 </tr>
                 <tr>
                     <td><strong>Week 4 (November 22nd - November 25th, short week due to Thanksgiving)</strong></td>
-                    <td>Develop system to reduce memory bandwidth limits for CPU IVF.</td>
+                    <td>Further develop system to reduce memory bandwidth limits for CPU IVF.</td>
                 </tr>
                 <tr>
                     <td><strong>Week 5 Part 1 (November 29th - December 1st)</strong></td>
@@ -364,6 +328,10 @@
                 </tr>
             </tbody>
         </table>
+    </section>
+
+    <section>
+        <h2>References</h2>
     </section>
 
 </div>
